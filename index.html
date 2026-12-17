@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRAMITAR CUENTA - HAZ CLICK AQUÍ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0%, #0b0f19 100%);
+      color: #ffffff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #141a26;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      max-width: 400px;
+      width: 100%;
+      padding: 30px 22px;
+      border-radius: 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff2e2e;
+      animation: blinkDot 1.2s infinite;
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    h1 {
+      font-size: 23px;
+      line-height: 1.25;
+      margin: 0 0 10px;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .highlight {
+      color: #ff4d4d;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #d1d5db;
+      margin: 0 0 14px;
+    }
+    .arrow-guide {
+      font-size: 22px;
+      letter-spacing: 6px;
+      margin: 4px 0 10px;
+      animation: bounceArrow 1.1s infinite ease-in-out;
+    }
+    @keyframes bounceArrow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+    .btn-open {
+      display: block;
+      width: 100%;
+      padding: 18px 16px;
+      background: linear-gradient(135deg, #ff1e1e 0%, #c80000 100%);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      box-shadow: 0 0 0 0 rgba(255, 30, 30, 0.7), 0 10px 25px rgba(200, 0, 0, 0.45);
+      animation: pulseBtn 1.8s infinite;
+      transition: transform 0.15s ease;
+    }
+    .btn-open:active {
+      transform: scale(0.97);
+    }
+    @keyframes pulseBtn {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 45, 45, 0.75), 0 10px 25px rgba(200, 0, 0, 0.45);
+      }
+      70% {
+        box-shadow: 0 0 0 14px rgba(255, 45, 45, 0), 0 10px 25px rgba(200, 0, 0, 0.45);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 45, 45, 0), 0 10px 25px rgba(200, 0, 0, 0.45);
+      }
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #9ca3af;
+    }
+    #fallback-tip {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #fde68a;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">
+      <span class="dot"></span>
+      <span>Paso único</span>
+    </div>
+
+    <h1>Abre tu solicitud <span class="highlight">Santander</span> en el navegador</h1>
+    <p>Toca el botón de abajo para pasar a tu navegador y continuar sin errores.</p>
+
+    <div class="arrow-guide">👇👇👇</div>
+
+    <a id="openBtn" href="https://o.uvixs.com//tr?offer_id=1&amp;aff_id=109" class="btn-open">
+      ABRIR EN EL NAVEGADOR ➔
+    </a>
+
+    <div class="note">Se abrirá en Chrome o Safari</div>
+
+    <div id="fallback-tip">
+      Si no cambió de pantalla, toca los <b>tres puntos (⋯)</b> o el ícono de navegador y elige <b>Abrir en el navegador</b>.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var targetUrl = "https://o.uvixs.com//tr?offer_id=1&aff_id=109";
+      var ua = navigator.userAgent || "";
+
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      var openBtn = document.getElementById("openBtn");
+      var fallbackTip = document.getElementById("fallback-tip");
+      var timer = null;
+
+      function buildAndroidIntentUrl(url) {
+        var u = new URL(url);
+        return "intent://" + u.host + u.pathname + u.search +
+          "#Intent;scheme=https;" +
+          "action=android.intent.action.VIEW;" +
+          "category=android.intent.category.BROWSABLE;" +
+          "S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+      }
+
+      function buildIOSSafariUrl(url) {
+        return url.replace(/^https:/i, "x-safari-https:");
+      }
+
+      function scheduleTip() {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (!document.hidden) {
+            fallbackTip.style.display = "block";
+          }
+        }, 1500);
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && timer) clearTimeout(timer);
+      });
+      window.addEventListener("pagehide", function () {
+        if (timer) clearTimeout(timer);
+      });
+
+      openBtn.addEventListener("click", function (e) {
+        if (isAndroid) {
+          e.preventDefault();
+          scheduleTip();
+          window.location.href = buildAndroidIntentUrl(targetUrl);
+        } else if (isIOS) {
+          e.preventDefault();
+          scheduleTip();
+          window.location.href = buildIOSSafariUrl(targetUrl);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
